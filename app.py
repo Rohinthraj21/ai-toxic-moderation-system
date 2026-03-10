@@ -1,8 +1,8 @@
 import streamlit as st
 import pickle
 
-model = pickle.load(open("model/toxic_model.pkl", "rb"))
-vectorizer = pickle.load(open("model/vectorizer.pkl", "rb"))
+model = pickle.load(open("toxic_model.pkl", "rb"))
+vectorizer = pickle.load(open("vectorizer.pkl", "rb"))
 
 st.title("AI Toxic Content Moderation System")
 
@@ -16,4 +16,5 @@ if st.button("Analyze Comment"):
     if result == 1:
         st.error("⚠ Toxic Comment Detected")
     else:
+
         st.success("✅ Safe Comment")
